@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IT HelpDelp Pro | Dashboard</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #c8c6ccf2;
+            display: flex;
+            min-height: 100vh;
+            color: #1e293b;
+        }
+
+        .sidebar {
+            width: 250px;
+            background: #111c35;
+            color: white;
+            padding: 28px 18px;
+        }
+
+        .logo {
+            font-size: 21px;
+            font-weight: bold;
+            margin-bottom: 40px;
+            padding-left: 10px;
+        }
+
+        .logo span {
+            color: #60a5fa;
+        }
+
+        .menu-title {
+            color: #94a3b8;
+            font-size: 12px;
+            margin: 25px 10px 12px;
+            text-transform: uppercase;
+        }
+
+        .sidebar a {
+            display: block;
+            color: #cbd5e1;
+            text-decoration: none;
+            padding: 14px 12px;
+            margin-bottom: 8px;
+            border-radius: 7px;
+            transition: 0.2s;
+        }
+
+        .sidebar a:hover,
+        .sidebar a.active {
+            background: #263b61;
+            color: white;
+        }
+
+        .main {
+            flex: 1;
+            padding: 35px;
+            min-width: 0;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 35px;
+            gap: 15px;
+        }
+
+        .topbar h1 {
+            font-size: 27px;
+            color: #172554;
+        }
+
+        .admin {
+            background: #dad9e3;
+            padding: 12px 18px;
+            border-radius: 8px;
+            font-weight: bold;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+        }
+
+        .welcome {
+            margin-bottom: 28px;
+        }
+
+        .welcome h2 {
+            font-size: 22px;
+            margin-bottom: 8px;
+        }
+
+        .welcome p {
+            color: #64748b;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 20px;
+            margin-bottom: 35px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.04);
+            border: 1px solid #e2e8f0;
+        }
+
+        .card p {
+            color: #64748b;
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+
+        .card h2 {
+            font-size: 32px;
+            color: #172554;
+        }
+
+        .card.total {
+            border-top: 4px solid #e4c767;
+        }
+
+        .card.open {
+            border-top: 4px solid #00aaf8;
+        }
+
+        .card.pending {
+            border-top: 4px solid #f59e0b;
+        }
+
+        .card.resolved {
+            border-top: 4px solid #16a34a;
+        }
+
+        .section {
+            background: #b5b5b5;
+            padding: 25px;
+            border-radius: 12px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .section h3 {
+            margin-bottom: 20px;
+            font-size: 19px;
+        }
+
+        .actions {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 15px;
+        }
+
+        .action {
+            display: block;
+            padding: 20px;
+            text-align: center;
+            background: #eff6ff;
+            color: #1d4ed8;
+            text-decoration: none;
+            border-radius: 9px;
+            font-weight: bold;
+            border: 1px solid #dbeafe;
+            transition: 0.2s;
+        }
+
+        .action:hover {
+            background: #dbeafe;
+            transform: translateY(-2px);
+        }
+
+        @media (max-width: 950px) {
+            .cards {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 650px) {
+            body {
+                display: block;
+            }
+
+            .sidebar {
+                width: 100%;
+            }
+
+            .main {
+                padding: 20px;
+            }
+
+            .topbar {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .cards,
+            .actions {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <aside class="sidebar">
+
+        <div class="logo">IT <span>HelpDelp Pro</span></div>
+
+        <div class="menu-title">Main Menu</div>
+
+        <a href="/dashboard" class="active">▣ Dashboard</a>
+        <a href="/add-ticket">＋ Add New Ticket</a>
+        <a href="/view-tickets">▤ View All Tickets</a>
+        <a href="/search-ticket">⌕ Search Tickets</a>
+
+        <div class="menu-title">Account</div>
+        <a href="/">↪ Logout</a>
+
+    </aside>
+
+    <main class="main">
+
+        <div class="topbar">
+            <h1>Dashboard</h1>
+            <div class="admin">Admin Panel</div>
+        </div>
+
+        <div class="welcome">
+            <h2>Welcome Back, Admin!</h2>
+            <p>Here is your IT Support Management overview.</p>
+        </div>
+
+        <div class="cards">
+
+            <div class="card total">
+                <p>Total Tickets</p>
+                <h2>{{ total_tickets }}</h2>
+            </div>
+
+            <div class="card open">
+                <p>Open Tickets</p>
+                <h2>{{ open_tickets }}</h2>
+            </div>
+
+            <div class="card pending">
+                <p>Pending Tickets</p>
+                <h2>{{ pending_tickets }}</h2>
+            </div>
+
+            <div class="card resolved">
+                <p>Resolved Tickets</p>
+                <h2>{{ resolved_tickets }}</h2>
+            </div>
+
+        </div>
+
+        <div class="section">
+
+            <h3>Quick Actions</h3>
+
+            <div class="actions">
+                <a href="/add-ticket" class="action">＋ Add New Ticket</a>
+                <a href="/view-tickets" class="action">▤ View All Tickets</a>
+                <a href="/search-ticket" class="action">⌕ Search Tickets</a>
+            </div>
+
+        </div>
+
+    </main>
+
+</body>
+</html>

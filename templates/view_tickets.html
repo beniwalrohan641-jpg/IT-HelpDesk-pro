@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IT HelpDelp Pro | All Tickets</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #e8eef5;
+            padding: 30px;
+            color: #1e293b;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            gap: 15px;
+        }
+
+        h1 {
+            color: #172554;
+            font-size: 27px;
+        }
+
+        .back {
+            background: #1d4ed8;
+            color: white;
+            padding: 11px 18px;
+            text-decoration: none;
+            border-radius: 7px;
+        }
+
+        .table-box {
+            background: #f4f7fb;
+            padding: 22px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 850px;
+        }
+
+        th {
+            background: #172554;
+            color: white;
+            padding: 15px;
+            text-align: left;
+        }
+
+        td {
+            padding: 14px;
+            border-bottom: 1px solid #dbe3ed;
+        }
+
+        tr:hover td {
+            background: #c8d4e5;
+        }
+
+        select {
+            padding: 8px;
+            border: 1px solid #cbd5e1;
+            border-radius: 5px;
+        }
+
+        button, .edit {
+            padding: 8px 12px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            text-decoration: none;
+            color: white;
+            font-size: 13px;
+        }
+
+        .update {
+            background: #2563eb;
+        }
+
+        .edit {
+            background: #0f766e;
+        }
+
+        .delete {
+            background: #dc2626;
+        }
+        button:hover, .edit:hover, .back:hover {
+           filter: brightness(0.85);
+           transition: 0.2s ease;
+        }
+        .empty {
+            text-align: center;
+            padding: 25px;
+            color: #64748b;
+        }
+
+        @media(max-width: 600px) {
+            body {
+                padding: 15px;
+            }
+
+            .header {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <h1>All Support Tickets</h1>
+        <a href="/dashboard" class="back">Back to Dashboard</a>
+    </div>
+
+    <div class="table-box">
+
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Customer Name</th>
+                    <th>IT Problem</th>
+                    <th>Status</th>
+                    <th>Update Status</th>
+                    <th>Edit</th>
+                    <th>Delete</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for ticket in tickets %}
+                <tr>
+                    <td>{{ ticket.id }}</td>
+                    <td>{{ ticket.name }}</td>
+                    <td>{{ ticket.issue }}</td>
+                    <td>{{ ticket.status }}</td>
+
+                    <td>
+                        <form action="/update-status/{{ ticket.id }}" method="POST">
+                            <select name="status">
+                                <option value="Open" {% if ticket.status == 'Open' %}selected{% endif %}>Open</option>
+                                <option value="Pending" {% if ticket.status == 'Pending' %}selected{% endif %}>Pending</option>
+                                <option value="Resolved" {% if ticket.status == 'Resolved' %}selected{% endif %}>Resolved</option>
+                            </select>
+                            <button type="submit" class="update">Update</button>
+                        </form>
+                    </td>
+
+                    <td>
+                        <a href="/edit-ticket/{{ ticket.id }}" class="edit">Edit</a>
+                    </td>
+
+                    <td>
+                        <form action="/delete-ticket/{{ ticket.id }}" method="POST"
+                              onsubmit="return confirm('Are you sure you want to delete this ticket?');">
+                            <button type="submit" class="delete">Delete</button>
+                        </form>
+                    </td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="7" class="empty">No tickets found.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+    </div>
+
+</div>
+
+</body>
+</html>

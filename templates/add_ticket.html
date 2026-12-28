@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>IT HelpDelp Pro | Add Ticket</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 550px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            text-align: center;
+            color: #172554;
+        }
+
+        label {
+            display: block;
+            margin-top: 18px;
+            font-weight: bold;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            margin-top: 8px;
+            box-sizing: border-box;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 15px;
+        }
+
+        textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        button {
+            width: 100%;
+            margin-top: 22px;
+            padding: 13px;
+            background: #1d4ed8;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .back {
+            display: block;
+            text-align: center;
+            margin-top: 18px;
+            color: #1d4ed8;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>Add New Ticket</h2>
+
+    <form method="POST">
+
+        <label>Customer Name</label>
+        <input
+            type="text"
+            name="name"
+            value=""
+            oninput="this.value = this.value.replace(/(^|\s)\S/g, function(letter) { return letter.toUpperCase(); })"
+            required
+        >
+
+        <label>IT Problem</label>
+
+        <select name="issue" id="issue" onchange="toggleCustomBox()" required>
+
+            <option value="">-- Select Problem --</option>
+            <option>Laptop / Computer Not Working</option>
+            <option>Internet / Wi-Fi Not Working</option>
+            <option>Printer / Scanner Issue</option>
+            <option>Software Installation Issue</option>
+            <option>Login / Password Issue</option>
+            <option>Email Not Working</option>
+            <option>Keyboard / Mouse Issue</option>
+            <option>Operating System Error</option>
+            <option>Network Connection Issue</option>
+            <option>Hardware Malfunction</option>
+            <option>Data Access / File Permission Issue</option>
+            <option>Application Error / Crash</option>
+            <option>Computer Running Slow</option>
+            <option>Virus / Security Alert</option>
+            <option>Audio / Microphone / Speaker Issue</option>
+            <option value="Other / Custom Issue">Other / Custom Issue</option>
+
+        </select>
+
+        <div id="customBox" style="display:none;">
+
+            <label>Describe Your IT Problem</label>
+
+            <textarea
+                name="custom_issue"
+                id="custom_issue"
+                minlength="15"
+                placeholder="Describe your IT problem..."
+            ></textarea>
+
+        </div>
+
+        <button type="submit">Submit Ticket</button>
+
+    </form>
+
+    <a class="back" href="/dashboard">Back to Dashboard</a>
+
+</div>
+
+<script>
+function toggleCustomBox() {
+    const issue = document.getElementById("issue").value;
+    const box = document.getElementById("customBox");
+    const input = document.getElementById("custom_issue");
+
+    if (issue === "Other / Custom Issue") {
+        box.style.display = "block";
+        input.required = true;
+    } else {
+        box.style.display = "none";
+        input.required = false;
+        input.value = "";
+    }
+}
+</script>
+
+</body>
+</html>
