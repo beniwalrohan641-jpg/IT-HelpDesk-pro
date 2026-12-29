@@ -3,7 +3,9 @@ import os
 import sqlite3
 from functools import wraps
 from flask import Flask, render_template, request, redirect, session
+from dotenv import load_dotenv
 
+load_dotenv()
 app = Flask(__name__)
 app.config['SECRET_KEY'] = os.getenv('SECRET_KEY')
 
@@ -25,6 +27,23 @@ def get_db_connection():
     conn = sqlite3.connect("tickets.db")
     conn.row_factory = sqlite3.Row
     return conn
+
+
+# Create Database Table Automatically
+def create_table():
+    conn = get_db_connection()
+
+    conn.execute("""
+        CREATE TABLE IF NOT EXISTS tickets (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            name TEXT NOT NULL,
+            issue TEXT NOT NULL,
+            status TEXT DEFAULT 'Open'
+        )
+    """)
+
+    conn.commit()
+    conn.close()
 
 
 # Capitalize Customer Name
@@ -90,6 +109,11 @@ def update_old_names():
 
     conn.commit()
     conn.close()
+
+
+# Initialize Database for Local and Online Server
+create_table()
+update_old_names()
 
 
 # Home Page
@@ -331,7 +355,6 @@ def delete_ticket(ticket_id):
     return redirect("/view-tickets")
 
 
-# Run Flask App
+# Run Flask App Locally
 if __name__ == "__main__":
-    update_old_names()
     app.run(debug=True)
