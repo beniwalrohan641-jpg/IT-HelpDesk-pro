@@ -1,7 +1,9 @@
+import os
 from flask import Flask, render_template, request, redirect
 import sqlite3
 
 app = Flask(__name__)
+app.config['SECRET_KEY'] = os.getenv('SECRET_KEY')
 
 CUSTOM_ISSUE = "Other / Custom Issue"
 
@@ -89,7 +91,7 @@ def login():
     username = request.form["username"]
     password = request.form["password"]
 
-    if username == "admin" and password == "admin123":
+    if username == os.environ.get("ADMIN_USERNAME") and password == os.environ.get("ADMIN_PASSWORD"):
         return redirect("/dashboard")
 
     return "<h2>Invalid Username or Password!</h2><a href='/'>Try Again</a>"
