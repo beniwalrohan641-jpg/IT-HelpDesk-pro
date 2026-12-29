@@ -3,9 +3,7 @@ import os
 import sqlite3
 from functools import wraps
 from flask import Flask, render_template, request, redirect, session
-from dotenv import load_dotenv
 
-load_dotenv()
 app = Flask(__name__)
 app.config['SECRET_KEY'] = os.getenv('SECRET_KEY')
 
