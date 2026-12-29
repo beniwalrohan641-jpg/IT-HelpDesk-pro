@@ -1,11 +1,24 @@
+
 import os
-from flask import Flask, render_template, request, redirect
 import sqlite3
+from functools import wraps
+from flask import Flask, render_template, request, redirect, session
 
 app = Flask(__name__)
 app.config['SECRET_KEY'] = os.getenv('SECRET_KEY')
 
 CUSTOM_ISSUE = "Other / Custom Issue"
+
+
+# Login Protection
+def login_required(route_function):
+    @wraps(route_function)
+    def wrapper(*args, **kwargs):
+        if not session.get("logged_in"):
+            return redirect("/")
+        return route_function(*args, **kwargs)
+    return wrapper
+
 
 # Database Connection
 def get_db_connection():
@@ -41,7 +54,7 @@ ALLOWED_ISSUES = [
 ]
 
 
-# Validate and prepare issue
+# Validate and Prepare Issue
 def prepare_issue(form):
     category = form.get("issue", "").strip()
 
@@ -82,23 +95,45 @@ def update_old_names():
 # Home Page
 @app.route("/")
 def home():
+    if session.get("logged_in"):
+        return redirect("/dashboard")
+
     return render_template("login.html")
 
 
 # Admin Login
 @app.route("/login", methods=["POST"])
 def login():
-    username = request.form["username"]
-    password = request.form["password"]
+    username = request.form.get("username", "")
+    password = request.form.get("password", "")
 
-    if username == os.environ.get("ADMIN_USERNAME") and password == os.environ.get("ADMIN_PASSWORD"):
+    admin_username = os.environ.get("ADMIN_USERNAME")
+    admin_password = os.environ.get("ADMIN_PASSWORD")
+
+    if (
+        admin_username
+        and admin_password
+        and username == admin_username
+        and password == admin_password
+    ):
+        session.clear()
+        session["logged_in"] = True
         return redirect("/dashboard")
 
     return "<h2>Invalid Username or Password!</h2><a href='/'>Try Again</a>"
 
 
+# Logout
+@app.route("/logout")
+@login_required
+def logout():
+    session.clear()
+    return redirect("/")
+
+
 # Dashboard
 @app.route("/dashboard")
+@login_required
 def dashboard():
     conn = get_db_connection()
 
@@ -131,6 +166,7 @@ def dashboard():
 
 # Add New Ticket
 @app.route("/add-ticket", methods=["GET", "POST"])
+@login_required
 def add_ticket():
     if request.method == "POST":
         name = capitalize_name(request.form.get("name", ""))
@@ -156,6 +192,7 @@ def add_ticket():
 
 # View All Tickets
 @app.route("/view-tickets")
+@login_required
 def view_tickets():
     conn = get_db_connection()
 
@@ -173,6 +210,7 @@ def view_tickets():
 
 # Search Ticket
 @app.route("/search-ticket", methods=["GET", "POST"])
+@login_required
 def search_ticket():
     tickets = []
     searched = False
@@ -205,6 +243,7 @@ def search_ticket():
 
 # Edit Ticket
 @app.route("/edit-ticket/<int:ticket_id>", methods=["GET", "POST"])
+@login_required
 def edit_ticket(ticket_id):
     conn = get_db_connection()
 
@@ -255,6 +294,7 @@ def edit_ticket(ticket_id):
 
 # Update Ticket Status
 @app.route("/update-status/<int:ticket_id>", methods=["POST"])
+@login_required
 def update_status(ticket_id):
     status = request.form.get("status", "")
 
@@ -276,6 +316,7 @@ def update_status(ticket_id):
 
 # Delete Ticket
 @app.route("/delete-ticket/<int:ticket_id>", methods=["POST"])
+@login_required
 def delete_ticket(ticket_id):
     conn = get_db_connection()
 
